@@ -681,7 +681,7 @@ export default function Controls({
                   "Reset all settings to defaults? This will discard your current configuration.",
                 )
               ) {
-                resetToDefaults && resetToDefaults();
+                resetToDefaults?.();
               }
             }}
             className="w-full py-2 bg-red-600 hover:bg-red-700 rounded-lg font-medium"

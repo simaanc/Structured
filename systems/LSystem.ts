@@ -463,9 +463,8 @@ export default class LSystem {
     height: number,
     fill: boolean,
   ) {
-    fill
-      ? context.fillRect(0, 0, width, height)
-      : context.strokeRect(0, 0, width, height);
+    if (fill) context.fillRect(0, 0, width, height);
+    else context.strokeRect(0, 0, width, height);
   }
 
   private drawCircle(
@@ -479,7 +478,8 @@ export default class LSystem {
     context.scale(width / height, 1);
     context.beginPath();
     context.arc(0, 0, height / 2, 0, Math.PI * 2);
-    fill ? context.fill() : context.stroke();
+    if (fill) context.fill();
+    else context.stroke();
     context.restore();
   }
 
@@ -494,7 +494,8 @@ export default class LSystem {
     context.lineTo(width, height);
     context.lineTo(0, height);
     context.closePath();
-    fill ? context.fill() : context.stroke();
+    if (fill) context.fill();
+    else context.stroke();
   }
 
   private drawHexagon(
@@ -509,11 +510,13 @@ export default class LSystem {
     for (let vertex = 0; vertex < 6; vertex++) {
       const x = (width / 2) * Math.cos(angleIncrement * vertex);
       const y = (height / 2) * Math.sin(angleIncrement * vertex);
-      vertex === 0 ? context.moveTo(x, y) : context.lineTo(x, y);
+      if (vertex === 0) context.moveTo(x, y);
+      else context.lineTo(x, y);
     }
 
     context.closePath();
-    fill ? context.fill() : context.stroke();
+    if (fill) context.fill();
+    else context.stroke();
   }
 
   private drawCube(
@@ -531,7 +534,8 @@ export default class LSystem {
     context.lineTo(width / 2, height / 2);
     context.lineTo(0, (height / 2) * cosine60);
     context.closePath();
-    fill ? context.fill() : context.stroke();
+    if (fill) context.fill();
+    else context.stroke();
 
     // Draw right face
     context.beginPath();
@@ -540,7 +544,8 @@ export default class LSystem {
     context.lineTo(width / 2, height);
     context.lineTo(width / 2, height / 2);
     context.closePath();
-    fill ? context.fill() : context.stroke();
+    if (fill) context.fill();
+    else context.stroke();
 
     // Draw left face
     context.beginPath();
@@ -549,6 +554,7 @@ export default class LSystem {
     context.lineTo(0, (height / 2) * cosine60);
     context.lineTo(width / 2, height / 2);
     context.closePath();
-    fill ? context.fill() : context.stroke();
+    if (fill) context.fill();
+    else context.stroke();
   }
 }
