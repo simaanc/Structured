@@ -7,6 +7,7 @@ import LSystem from "../systems/LSystem";
 import C2S from "canvas2svg";
 import { Params } from "../types/types";
 import { encodeToSeed } from "../utils/seedSystem";
+import { PARAM_LIMITS } from "../utils/paramValidation";
 
 /** HSB → RGB */
 function hsvToRgb(h: number, s: number, v: number): [number, number, number] {
@@ -101,40 +102,40 @@ const sliderConfigs: Array<{
   {
     key: "gens",
     label: "Iterations",
-    min: 1,
-    max: 10,
+    min: PARAM_LIMITS.gens.min,
+    max: PARAM_LIMITS.gens.max,
     step: 1,
     category: "system",
   },
   {
     key: "complexity",
     label: "Max Primitives",
-    min: 1,
-    max: 2000,
+    min: PARAM_LIMITS.complexity.min,
+    max: PARAM_LIMITS.complexity.max,
     step: 1,
     category: "system",
   },
   {
     key: "axiomAmount",
     label: "Initial Branches",
-    min: 1,
-    max: 10,
+    min: PARAM_LIMITS.axiomAmount.min,
+    max: PARAM_LIMITS.axiomAmount.max,
     step: 1,
     category: "system",
   },
   {
     key: "thetaDeg",
     label: "Turn Angle (°)",
-    min: 0,
-    max: 360,
+    min: PARAM_LIMITS.thetaDeg.min,
+    max: PARAM_LIMITS.thetaDeg.max,
     step: 1,
     category: "system",
   },
   {
     key: "scatter",
     label: "Position Scatter",
-    min: 0,
-    max: 100,
+    min: PARAM_LIMITS.scatter.min,
+    max: PARAM_LIMITS.scatter.max,
     step: 1,
     category: "system",
   },
@@ -143,40 +144,40 @@ const sliderConfigs: Array<{
   {
     key: "startLength",
     label: "Base Segment Length",
-    min: 10,
-    max: 1000,
+    min: PARAM_LIMITS.startLength.min,
+    max: PARAM_LIMITS.startLength.max,
     step: 10,
     category: "size",
   },
   {
     key: "widthRatio",
     label: "Width/Height Ratio",
-    min: 0,
-    max: 5,
+    min: PARAM_LIMITS.widthRatio.min,
+    max: PARAM_LIMITS.widthRatio.max,
     step: 0.1,
     category: "size",
   },
   {
     key: "heightRatio",
     label: "Height/Width Ratio",
-    min: 0,
-    max: 5,
+    min: PARAM_LIMITS.heightRatio.min,
+    max: PARAM_LIMITS.heightRatio.max,
     step: 0.1,
     category: "size",
   },
   {
     key: "minSizeMultiplier",
     label: "Min Size Factor",
-    min: 0.01,
-    max: 5,
+    min: PARAM_LIMITS.minSizeMultiplier.min,
+    max: PARAM_LIMITS.minSizeMultiplier.max,
     step: 0.01,
     category: "size",
   },
   {
     key: "maxSizeMultiplier",
     label: "Max Size Factor",
-    min: 0.01,
-    max: 5,
+    min: PARAM_LIMITS.maxSizeMultiplier.min,
+    max: PARAM_LIMITS.maxSizeMultiplier.max,
     step: 0.01,
     category: "size",
   },
@@ -185,32 +186,32 @@ const sliderConfigs: Array<{
   {
     key: "lerpFrequency",
     label: "Color Drift",
-    min: 0,
-    max: 20,
+    min: PARAM_LIMITS.lerpFrequency.min,
+    max: PARAM_LIMITS.lerpFrequency.max,
     step: 0.5,
     category: "appearance",
   },
   {
     key: "opacity",
     label: "Fill Opacity",
-    min: 0,
-    max: 255,
+    min: PARAM_LIMITS.opacity.min,
+    max: PARAM_LIMITS.opacity.max,
     step: 1,
     category: "appearance",
   },
   {
     key: "alpha",
     label: "Stroke Opacity",
-    min: 0,
-    max: 255,
+    min: PARAM_LIMITS.alpha.min,
+    max: PARAM_LIMITS.alpha.max,
     step: 1,
     category: "appearance",
   },
   {
     key: "strokeWeight",
     label: "Stroke Thickness",
-    min: 1,
-    max: 10,
+    min: PARAM_LIMITS.strokeWeight.min,
+    max: PARAM_LIMITS.strokeWeight.max,
     step: 0.5,
     category: "appearance",
   },
@@ -681,7 +682,7 @@ export default function Controls({
                   "Reset all settings to defaults? This will discard your current configuration.",
                 )
               ) {
-                resetToDefaults && resetToDefaults();
+                resetToDefaults?.();
               }
             }}
             className="w-full py-2 bg-red-600 hover:bg-red-700 rounded-lg font-medium"
